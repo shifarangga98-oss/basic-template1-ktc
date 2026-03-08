@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+body{display:flex;min-height:100vh;overflow:auto;background:#f0f0f0;}
+
+/* Sidebar */
+.sidebar{width:230px;background:white;box-shadow:0 0 20px rgba(0,0,0,0.1);padding:30px 20px;position:fixed;height:100vh;z-index:5;}
+.sidebar h2{text-align:center;margin-bottom:30px;color:#ff6fa1;}
+.menu{list-style:none;}
+.menu li{padding:14px;margin:10px 0;border-radius:10px;cursor:pointer;transition:.3s;}
+.menu li:hover{background:#ffd6e7;transform:translateX(6px);}
+
+/* Content */
+.content{flex:1;margin-left:230px;overflow:auto;}
+.section{display:none;padding:60px;min-height:100vh;position:relative;animation:fade .4s;}
+.section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(20px)} to{opacity:1}}
+
+/* Background Gradients + sakura */
+body, .home, .about, .achievement, .hobby, .music, .photobooth{
+  background-repeat:repeat;
+  background-image: url('https://i.imgur.com/tZ6bbh9.png');
+}
+
+.home{background:linear-gradient(135deg,#fff0f6,#ffd6e7), url('https://i.imgur.com/tZ6bbh9.png');}
+.about{background:linear-gradient(135deg,#eaf6ff,#cfe9ff), url('https://i.imgur.com/tZ6bbh9.png');}
+.achievement{background:linear-gradient(135deg,#fff3e6,#ffd8c2), url('https://i.imgur.com/tZ6bbh9.png');}
+.hobby{background:linear-gradient(135deg,#eafff6,#c9f7e6), url('https://i.imgur.com/tZ6bbh9.png');}
+.music{background:linear-gradient(135deg,#f3eaff,#ddd3ff), url('https://i.imgur.com/tZ6bbh9.png');}
+.photobooth{background:linear-gradient(135deg,#f6f7ff,#e6e8ff), url('https://i.imgur.com/tZ6bbh9.png');}
+
+/* Photo Card */
+.photo-card{display:flex;flex-direction:column;align-items:center;background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,0.15);margin:20px auto;transition:.4s;width:250px;}
+.photo-card img{width:100%;height:250px;object-fit:cover;border-radius:15px;}
+.photo-card:hover{transform:scale(1.03);box-shadow:0 15px 35px rgba(255,105,180,0.6);}
+
+/* Grid layout */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;justify-items:center;}
+
+/* Descriptions */
+.photo-desc{background:rgba(255,255,255,0.85);padding:10px;border-radius:10px;text-align:center;box-shadow:0 5px 10px rgba(0,0,0,0.1);font-size:14px;margin-top:10px;}
+
+/* Anime Section */
+.anime-bg{position:relative;height:100vh;width:100%;background:black;overflow:hidden;}
+.anime-bg video{width:100%;height:100%;object-fit:cover;filter:brightness(0.5);position:absolute;top:0;left:0;z-index:1;}
+.anime-content{position:relative; z-index:2; display:flex; gap:50px; align-items:center; padding:20px; height:100%; justify-content:flex-start;}
+.anime-photo-grid{display:flex; flex-direction:column; gap:20px;}
+
+/* Animated gradient border */
+@keyframes gradientMove{
+0%{border-image-source:linear-gradient(45deg, #ff6fa1, #ff9ab5, #a6d1ff, #ffd6a6);}
+50%{border-image-source:linear-gradient(45deg, #ffd6a6, #ff9ab5, #ff6fa1, #a6d1ff);}
+100%{border-image-source:linear-gradient(45deg, #ff6fa1, #ff9ab5, #a6d1ff, #ffd6a6);}
+}
+.gradient-frame{border:5px solid;border-image-slice:1;border-image-source:linear-gradient(45deg,#ff6fa1,#ff9ab5,#a6d1ff,#ffd6a6);animation:gradientMove 3s infinite linear;}
+.photo-card.gradient-frame:hover{box-shadow:0 0 25px rgba(222,164,164,0.8);}
+
+/* Home & About text box */
+.text-box{background:rgba(255,255,255,0.85);padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);margin-top:20px;line-height:1.5;}
+
+/* Photobooth & Camera */
+.camera-box{position:relative;width:420px;margin-top:20px;}
+#camera{width:100%;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.2);background:black;}
+#countdown{position:absolute;top:-50px;left:50%;transform:translateX(-50%);font-size:50px;color:#ff7ea6;font-weight:bold;}
+button{padding:10px 20px;border:none;border-radius:10px;background:linear-gradient(45deg,#ff7ea6,#ff9ab5);color:white;cursor:pointer;margin-top:10px;}
+button:hover{transform:scale(1.05);}
+
+/* PhotoStrip for Photobooth */
+.photo-strip{padding:15px;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:10px;width:220px;margin-top:20px;}
+.photo-strip img{width:100%;border-radius:10px;position:relative;}
+
+/* Emoji Flower */
+@keyframes flowerMove{0%{transform:translateY(0);}50%{transform:translateY(-8px);}100%{transform:translateY(0);}}
+.emoji-flower{position:absolute;top:-10px;right:-10px;font-size:20px;animation:flowerMove 2s infinite alternate;}
+
+/* Frame palette */
+.frame-palette{display:flex;gap:10px;margin-top:15px;}
+.color-swatch{width:40px;height:40px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:.3s;}
+.color-swatch.selected{border:3px solid #555;}
+.color-purple{background:#cfa6ff;}
+.color-blue{background:#a6d1ff;}
+.color-pink{background:#ffb6d6;}
+.color-white{background:#ffffff;border:1px solid #ccc;}
+.color-red{background:#ff9a9a;}
+
+/* Sakura falling */
+@keyframes sakuraFall {
+0% {transform: translateY(-50px) rotate(0deg); opacity:1;}
+100% {transform: translateY(100vh) rotate(360deg); opacity:0;}
+}
+.sakura{
+  position:absolute;
+  top:-50px;
+  font-size:20px;
+  animation-name:sakuraFall;
+  animation-duration:12s;
+  animation-iteration-count:infinite;
+  animation-timing-function:linear;
+  pointer-events:none;
+  z-index:0;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>My Profile 🌸</h2>
+<ul class="menu">
+<li onclick="showSection('home')">Home</li>
+<li onclick="showSection('about')">About Me</li>
+<li onclick="showSection('achievement')">Achievement</li>
+<li onclick="showSection('hobby')">Hobby</li>
+<li onclick="showSection('music')">Favorite Music</li>
+<li onclick="showSection('anime')">Favorite Anime</li>
+<li onclick="showSection('photobooth')">Photobooth</li>
+</ul>
+</div>
+
+<div class="content">
+
+<!-- HOME -->
+<div class="section home active" id="home">
+<h1>Hello Everyonee!!</h1>
+<div class="photo-card gradient-frame">
+<img src="orang aring.png">
+</div>
+<div class="text-box">Hellooo semuanyaa, perkenalkan nama saya shifa keisha putri, saya dari kelas 11.M.2, Saya berasal dari Kalianda, Lampung Selatan! Senang berkenalan dengan Kalian semua!!</div>
+</div>
+
+<!-- ABOUT -->
+<div class="section about" id="about">
+<h1>About Me</h1>
+<div class="photo-card gradient-frame">
+<img src="me.png">
+</div>
+<div class="text-box">HALOO SEMUANYAA, Perkenalkan nama saya shifa keisha putri, saya lahir di Kalianda Lampung Selata. Saya bersekolah di SMAN 1 KALIANDA, Cita cita saya menjadi Dosen! Hobi saya ada banyak tapi yang utama yaitu Menggambar hehe!!, Kuliah impian saya ada di ITB, Minuman Favorite saya yaitu Coffe!, Baiklah segini dulu tentang akuu! Terimkasih sudah mengunjungi Website buatan saya HEHE!</div>
+</div>
+
+<!-- ACHIEVEMENT -->
+<div class="section achievement" id="achievement">
+<h1>Achievement 🏆</h1>
+<div class="photo-card gradient-frame">
+<img src="sertif.png">
+</div>
+<div class="photo-desc">Aku mengikuti Lomba Online, mengambil tentang Informatika pada tanggal 14 Februari 2026 yang diselenggarakan oleh OMIN, dan Alhamdullillah saya mendapatkan juara 3 tingkat Nasional!</div>
+</div>
+
+<!-- HOBBY -->
+<div class="section hobby" id="hobby">
+<h1>My Hobby 🎮</h1>
+<div class="grid">
+<div class="photo-card gradient-frame"><img src="draw.png"></div>
+<div class="photo-card gradient-frame"><img src="bake.png"></div>
+<div class="photo-card gradient-frame"><img src="game.png"></div>
+<div class="photo-card gradient-frame"><img src="read.png"></div>
+</div>
+<div class="grid">
+<div class="photo-desc">Hobi 1: Aku selalu menggambar jika ada luang waktuu</div>
+<div class="photo-desc">Hobi 2: Terkadang kalau sedang bosan aku membuat beberapa kue enak</div>
+<div class="photo-desc">Hobi 3: Aku juga memiliki banyak game online di hp ku, terkadang aku main agar tidak bosan</div>
+<div class="photo-desc">Hobi 4: Aku paling suka membaca novel dengan berbagai alur cerita yang menarik, aku sangat suka dengan novel buatan Tere Liye</div>
+</div>
+</div>
+
+<!-- MUSIC -->
+<div class="section music" id="music">
+<h1>Favorite Music 🎵</h1>
+<div class="grid">
+<div class="photo-card gradient-frame"><img src="artic.png"></div>
+<div class="photo-card gradient-frame"><img src="rlana.png"></div>
+<div class="photo-card gradient-frame"><img src="Drag Path - Twenty One Pilots.png"></div>
+<div class="photo-card gradient-frame"><img src="reflek.png"></div>
+</div>
+<div class="grid">
+<div class="photo-desc">Music 1: "Do I Wanna Know?" is a famous 2013 indie-rock song by the Arctic Monkeys. It explores themes of unrequited love, longing, and insecurity within a relationship.</div>
+<div class="photo-desc">Music 2: Lana Del Rey said that she wrote the song with Lou Reed in mind. Dia seharusnya bekerja sama dengannya, tapi Lou Reed meninggal ketika dia tiba di New York.</div>
+<div class="photo-desc">Music 3: "Drag Path" by Twenty One Pilots, track emosional tentang kesehatan mental dan trauma masa lalu.</div>
+<div class="photo-desc">Music 4: "Reflections" by The Neighbourhood fokus pada kerentanan, kerinduan, dan refleksi diri.</div>
+</div>
+</div>
+
+<!-- FAVORITE ANIME FULL -->
+<div class="section anime" id="anime">
+<h1>Favorite Anime ✨</h1>
+<div class="anime-bg">
+<video autoplay muted loop>
+<source src="bleach.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+<div class="anime-content">
+<div class="anime-photo-grid">
+<div class="photo-card gradient-frame" style="width:220px;height:350px;">
+<img src="ichigo.png">
+<div class="photo-desc">Character 1: Ichigo Kurosaki’s immense strength in Bleach stems from his unique, unparalleled heritage as a hybrid of all major spiritual races: Soul Reaper, Quincy, and Human, dengan Hollow powers.</div>
+</div>
+<div class="photo-card gradient-frame" style="width:220px;height:350px;">
+<img src="rukia kuchiki.png">
+<div class="photo-desc">Character 2: Rukia Kuchiki is strong karena Bankai, Hakka no Togame, yang memungkinkan dia mencapai absolute zero.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PHOTOBOOTH -->
+<div class="section photobooth" id="photobooth">
+<h1>Mini Photobooth that u can try it! 📸</h1>
+<button onclick="startCamera()">Aktifkan Kamera</button>
+<div class="camera-box">
+<video id="camera" autoplay playsinline></video>
+<div id="countdown"></div>
+</div>
+<button onclick="startBooth()">Mulai Foto</button>
+<div class="frame-palette">
+<div class="color-swatch color-purple" onclick="selectFrame('purple')"></div>
+<div class="color-swatch color-blue" onclick="selectFrame('blue')"></div>
+<div class="color-swatch color-pink" onclick="selectFrame('pink')"></div>
+<div class="color-swatch color-white" onclick="selectFrame('white')"></div>
+<div class="color-swatch color-red" onclick="selectFrame('red')"></div>
+</div>
+<div id="result"></div>
+<button onclick="downloadPhoto()">Download</button>
+<canvas id="canvas" style="display:none"></canvas>
+</div>
+
+</div>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script>
+function showSection(id){document.querySelectorAll(".section").forEach(sec=>sec.classList.remove("active"));document.getElementById(id).classList.add("active");}
+
+/* Sakura */
+function generateSakura(sectionClass,num){
+  const section=document.querySelector('.'+sectionClass);
+  for(let i=0;i<num;i++){
+    const s=document.createElement('div');
+    s.className='sakura';
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*5)+'s';
+    s.innerText='🌸';
+    section.appendChild(s);
+  }
+}
+['home','about','achievement','hobby','music','photobooth'].forEach(s=>generateSakura(s,10));
+
+/* CAMERA */
+let video=document.getElementById("camera");let selectedFrame='purple';
+function startCamera(){navigator.mediaDevices.getUserMedia({video:true}).then(stream=>{video.srcObject=stream}).catch(()=>{alert("Browser tidak mengizinkan kamera.")})}
+
+/* FRAME PALETTE */
+function selectFrame(color){selectedFrame=color;document.querySelectorAll(".color-swatch").forEach(s=>s.classList.remove("selected"));document.querySelector(".color-"+color).classList.add("selected");}
+
+/* PHOTOBOOTH */
+let photos=[];function startBooth(){photos=[];let time=5;let cd=document.getElementById("countdown");cd.innerText=time;let timer=setInterval(()=>{cd.innerText=time;time--;if(time<0){ clearInterval(timer); takePhoto(0); } },1000);}
+function takePhoto(i){if(i==4){showStrip(); return;} let canvas=document.getElementById("canvas");let ctx=canvas.getContext("2d");canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0);photos.push(canvas.toDataURL());setTimeout(()=>{takePhoto(i+1)},1000);}
+function showStrip(){let div=document.createElement("div");div.className="photo-strip";photos.forEach(p=>{let img=document.createElement("img");img.src=p;img.className="frame-border";img.style.border="8px solid transparent";img.style.borderImageSlice="1";img.style.borderImageSource="linear-gradient(45deg,#ff6fa1,#ff9ab5,#a6d1ff,#ffd6a6)";img.style.animation="gradientMove 3s infinite linear";let flower=document.createElement("div");flower.className="emoji-flower";flower.innerText="🌸";img.parentElement?.appendChild(flower);div.appendChild(img);});document.getElementById("result").innerHTML="";document.getElementById("result").appendChild(div);}
+function downloadPhoto(){let strip=document.querySelector(".photo-strip");html2canvas(strip).then(canvas=>{let link=document.createElement("a");link.download="photobooth.png";link.href=canvas.toDataURL();link.click()})}
+</script>
+</body>
+</html>
